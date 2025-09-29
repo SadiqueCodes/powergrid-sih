@@ -112,7 +112,7 @@ const SettingsComplete = () => {
   ];
 
   return (
-    <Container maxWidth="lg" sx={{ py: 3 }}>
+    <Container maxWidth="xl" sx={{ py: 3 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
         <Box>
           <Typography variant="h4" gutterBottom fontWeight="bold" color="primary">
@@ -135,119 +135,191 @@ const SettingsComplete = () => {
         </Box>
       </Box>
 
-      <Card>
-        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <Tabs value={currentTab} onChange={(e, newValue) => setCurrentTab(newValue)}>
+      <Card sx={{ borderRadius: 0 }}>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider', p: 2 }}>
+          <Tabs value={currentTab} onChange={(e, newValue) => setCurrentTab(newValue)} sx={{ mt: 1 }}>
             <Tab 
               label={language === 'hi' ? 'सूचनाएं' : 'Notifications'} 
               icon={<Notifications />} 
+              sx={{ minHeight: 72, py: 2 }}
             />
             <Tab 
               label={language === 'hi' ? 'एकीकरण' : 'Integrations'} 
               icon={<Link />} 
+              sx={{ minHeight: 72, py: 2 }}
             />
             <Tab 
               label={language === 'hi' ? 'सिस्टम' : 'System'} 
               icon={<Settings />} 
+              sx={{ minHeight: 72, py: 2 }}
             />
             <Tab 
               label={language === 'hi' ? 'SLA लक्ष्य' : 'SLA Targets'} 
               icon={<Timer />} 
+              sx={{ minHeight: 72, py: 2 }}
             />
           </Tabs>
         </Box>
 
         {/* Notifications Tab */}
         <TabPanel value={currentTab} index={0}>
-          <CardContent>
-            <Typography variant="h6" gutterBottom color="primary">
+          <CardContent sx={{ p: 4 }}>
+            <Typography variant="h5" gutterBottom color="primary" sx={{ mb: 4 }}>
               {language === 'hi' ? 'सूचना सेटिंग्स' : 'Notification Settings'}
             </Typography>
             
-            <Grid container spacing={3}>
-              <Grid item xs={12} md={6}>
-                <Paper sx={{ p: 3 }}>
-                  <Typography variant="subtitle1" gutterBottom>
+            <Grid container spacing={4}>
+              <Grid item xs={12} md={8}>
+                <Paper sx={{ p: 4, borderRadius: 2 }}>
+                  <Typography variant="h6" gutterBottom sx={{ mb: 3 }}>
                     {language === 'hi' ? 'सूचना चैनल' : 'Notification Channels'}
                   </Typography>
                   
-                  <FormControlLabel
-                    control={
-                      <Switch 
-                        checked={settings.notifications.emailEnabled}
-                        onChange={handleSettingChange('notifications', 'emailEnabled')}
-                      />
-                    }
-                    label={
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Email color="action" />
-                        {language === 'hi' ? 'ईमेल सूचनाएं' : 'Email Notifications'}
-                      </Box>
-                    }
-                  />
+                  <Box sx={{ mb: 3 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch 
+                          checked={settings.notifications.emailEnabled}
+                          onChange={handleSettingChange('notifications', 'emailEnabled')}
+                        />
+                      }
+                      label={
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                          <Email color="action" />
+                          <Box>
+                            <Typography variant="body1" fontWeight="500">
+                              {language === 'hi' ? 'ईमेल सूचनाएं' : 'Email Notifications'}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              {language === 'hi' ? 'महत्वपूर्ण अपडेट के लिए ईमेल भेजें' : 'Send emails for important updates'}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      }
+                      sx={{ width: '100%', m: 0, p: 2, border: '1px solid #f1f5f9', borderRadius: 2 }}
+                    />
+                  </Box>
                   
-                  <FormControlLabel
-                    control={
-                      <Switch 
-                        checked={settings.notifications.smsEnabled}
-                        onChange={handleSettingChange('notifications', 'smsEnabled')}
-                      />
-                    }
-                    label={
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Sms color="action" />
-                        {language === 'hi' ? 'SMS सूचनाएं' : 'SMS Notifications'}
-                      </Box>
-                    }
-                  />
+                  <Box sx={{ mb: 3 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch 
+                          checked={settings.notifications.smsEnabled}
+                          onChange={handleSettingChange('notifications', 'smsEnabled')}
+                        />
+                      }
+                      label={
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                          <Sms color="action" />
+                          <Box>
+                            <Typography variant="body1" fontWeight="500">
+                              {language === 'hi' ? 'SMS सूचनाएं' : 'SMS Notifications'}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              {language === 'hi' ? 'गंभीर अलर्ट के लिए SMS भेजें' : 'Send SMS for critical alerts'}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      }
+                      sx={{ width: '100%', m: 0, p: 2, border: '1px solid #f1f5f9', borderRadius: 2 }}
+                    />
+                  </Box>
                   
-                  <FormControlLabel
-                    control={
-                      <Switch 
-                        checked={settings.notifications.pushEnabled}
-                        onChange={handleSettingChange('notifications', 'pushEnabled')}
-                      />
-                    }
-                    label={language === 'hi' ? 'पुश सूचनाएं (मोबाइल)' : 'Push Notifications (Mobile)'}
-                  />
+                  <Box sx={{ mb: 3 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch 
+                          checked={settings.notifications.pushEnabled}
+                          onChange={handleSettingChange('notifications', 'pushEnabled')}
+                        />
+                      }
+                      label={
+                        <Box>
+                          <Typography variant="body1" fontWeight="500">
+                            {language === 'hi' ? 'पुश सूचनाएं (मोबाइल)' : 'Push Notifications (Mobile)'}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {language === 'hi' ? 'मोबाइल ऐप पर तत्काल अलर्ट' : 'Instant alerts on mobile app'}
+                          </Typography>
+                        </Box>
+                      }
+                      sx={{ width: '100%', m: 0, p: 2, border: '1px solid #f1f5f9', borderRadius: 2 }}
+                    />
+                  </Box>
                 </Paper>
               </Grid>
               
-              <Grid item xs={12} md={6}>
-                <Paper sx={{ p: 3 }}>
-                  <Typography variant="subtitle1" gutterBottom>
+              <Grid item xs={12} md={4}>
+                <Paper sx={{ p: 4, borderRadius: 2 }}>
+                  <Typography variant="h6" gutterBottom sx={{ mb: 3 }}>
                     {language === 'hi' ? 'स्वचालित अलर्ट' : 'Automated Alerts'}
                   </Typography>
                   
-                  <FormControlLabel
-                    control={
-                      <Switch 
-                        checked={settings.notifications.slaBreach}
-                        onChange={handleSettingChange('notifications', 'slaBreach')}
-                      />
-                    }
-                    label={language === 'hi' ? 'SLA उल्लंघन अलर्ट' : 'SLA Breach Alerts'}
-                  />
+                  <Box sx={{ mb: 3 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch 
+                          checked={settings.notifications.slaBreach}
+                          onChange={handleSettingChange('notifications', 'slaBreach')}
+                        />
+                      }
+                      label={
+                        <Box>
+                          <Typography variant="body1" fontWeight="500">
+                            {language === 'hi' ? 'SLA उल्लंघन अलर्ट' : 'SLA Breach Alerts'}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {language === 'hi' ? 'SLA समय सीमा पार होने पर अलर्ट' : 'Alert when SLA time limits exceeded'}
+                          </Typography>
+                        </Box>
+                      }
+                      sx={{ width: '100%', m: 0, p: 2, border: '1px solid #f1f5f9', borderRadius: 2 }}
+                    />
+                  </Box>
                   
-                  <FormControlLabel
-                    control={
-                      <Switch 
-                        checked={settings.notifications.ticketAssignment}
-                        onChange={handleSettingChange('notifications', 'ticketAssignment')}
-                      />
-                    }
-                    label={language === 'hi' ? 'टिकट असाइनमेंट' : 'Ticket Assignment'}
-                  />
+                  <Box sx={{ mb: 3 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch 
+                          checked={settings.notifications.ticketAssignment}
+                          onChange={handleSettingChange('notifications', 'ticketAssignment')}
+                        />
+                      }
+                      label={
+                        <Box>
+                          <Typography variant="body1" fontWeight="500">
+                            {language === 'hi' ? 'टिकट असाइनमेंट' : 'Ticket Assignment'}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {language === 'hi' ? 'टिकट सौंपे जाने पर सूचना' : 'Notify when tickets are assigned'}
+                          </Typography>
+                        </Box>
+                      }
+                      sx={{ width: '100%', m: 0, p: 2, border: '1px solid #f1f5f9', borderRadius: 2 }}
+                    />
+                  </Box>
                   
-                  <FormControlLabel
-                    control={
-                      <Switch 
-                        checked={settings.notifications.dailyReports}
-                        onChange={handleSettingChange('notifications', 'dailyReports')}
-                      />
-                    }
-                    label={language === 'hi' ? 'दैनिक रिपोर्ट' : 'Daily Reports'}
-                  />
+                  <Box sx={{ mb: 3 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch 
+                          checked={settings.notifications.dailyReports}
+                          onChange={handleSettingChange('notifications', 'dailyReports')}
+                        />
+                      }
+                      label={
+                        <Box>
+                          <Typography variant="body1" fontWeight="500">
+                            {language === 'hi' ? 'दैनिक रिपोर्ट' : 'Daily Reports'}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {language === 'hi' ? 'दैनिक प्रदर्शन रिपोर्ट ईमेल करें' : 'Email daily performance reports'}
+                          </Typography>
+                        </Box>
+                      }
+                      sx={{ width: '100%', m: 0, p: 2, border: '1px solid #f1f5f9', borderRadius: 2 }}
+                    />
+                  </Box>
                 </Paper>
               </Grid>
             </Grid>

@@ -64,7 +64,7 @@ const AnalyticsComplete = () => {
     { name: language === 'hi' ? 'हार्डवेयर' : 'Hardware', value: 234, color: '#1976d2' },
     { name: language === 'hi' ? 'सॉफ्टवेयर' : 'Software', value: 198, color: '#f57c00' },
     { name: language === 'hi' ? 'नेटवर्क' : 'Network', value: 167, color: '#388e3c' },
-    { name: language === 'hi' ? 'ईमेल' : 'Email', value: 145, color: '#7b1fa2' },
+    { name: language === 'hi' ? 'सुरक्षा' : 'Security', value: 145, color: '#7b1fa2' },
     { name: language === 'hi' ? 'अन्य' : 'Other', value: 89, color: '#d32f2f' }
   ];
 
@@ -83,13 +83,14 @@ const AnalyticsComplete = () => {
           </Typography>
         </Box>
         
-        <Box sx={{ display: 'flex', gap: 2 }}>
+        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
           <FormControl size="small" sx={{ minWidth: 120 }}>
             <InputLabel>{language === 'hi' ? 'अवधि' : 'Period'}</InputLabel>
             <Select
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(e.target.value)}
               label={language === 'hi' ? 'अवधि' : 'Period'}
+              sx={{ height: 40 }}
             >
               <MenuItem value="7d">{language === 'hi' ? '7 दिन' : '7 Days'}</MenuItem>
               <MenuItem value="30d">{language === 'hi' ? '30 दिन' : '30 Days'}</MenuItem>
@@ -102,6 +103,7 @@ const AnalyticsComplete = () => {
             variant="contained"
             startIcon={<Download />}
             color="secondary"
+            sx={{ height: 40, minWidth: 120 }}
           >
             {language === 'hi' ? 'रिपोर्ट डाउनलोड' : 'Export Report'}
           </Button>

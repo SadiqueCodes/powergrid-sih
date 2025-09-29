@@ -12,7 +12,7 @@ import {
   Alert,
   StatusBar
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+// import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -62,12 +62,7 @@ const LoginScreen = ({ navigation }) => {
     >
       <StatusBar barStyle="light-content" backgroundColor="#1976d2" />
       
-      <LinearGradient
-        colors={['#1976d2', '#42a5f5']}
-        style={styles.gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-      >
+      <View style={styles.gradient}>
         <ScrollView 
           contentContainerStyle={styles.scrollContainer}
           keyboardShouldPersistTaps="handled"
@@ -162,19 +157,14 @@ const LoginScreen = ({ navigation }) => {
               onPress={handleLogin}
               disabled={loading}
             >
-              <LinearGradient
-                colors={loading ? ['#ccc', '#999'] : ['#1976d2', '#1565c0']}
-                style={styles.buttonGradient}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-              >
+              <View style={[styles.buttonGradient, { backgroundColor: loading ? '#ccc' : '#1976d2' }]}>
                 <Text style={styles.loginButtonText}>
                   {loading 
                     ? (language === 'hi' ? 'लॉग इन हो रहा है...' : 'Logging in...') 
                     : (language === 'hi' ? 'लॉग इन करें' : 'Sign In')
                   }
                 </Text>
-              </LinearGradient>
+              </View>
             </TouchableOpacity>
 
             {/* Demo Credentials */}
@@ -242,6 +232,7 @@ const styles = StyleSheet.create({
   },
   gradient: {
     flex: 1,
+    backgroundColor: '#1976d2',
   },
   scrollContainer: {
     flexGrow: 1,

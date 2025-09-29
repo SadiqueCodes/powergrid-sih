@@ -3,11 +3,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
-import * as SplashScreen from 'expo-splash-screen';
-import * as Font from 'expo-font';
 import { Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
-import DropdownAlert from 'react-native-dropdownalert';
 
 // Contexts
 import { AuthProvider, useAuth } from './src/contexts/AuthContext';
@@ -28,9 +25,6 @@ import LoadingScreen from './src/components/LoadingScreen';
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
-// Keep the splash screen visible while we fetch resources
-SplashScreen.preventAutoHideAsync();
-
 // Main App Navigator
 function AppNavigator() {
   const { user, loading } = useAuth();
@@ -46,7 +40,7 @@ function AppNavigator() {
   );
 }
 
-// Auth Navigator (Login/Register)
+// Auth Navigator
 function AuthNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -56,7 +50,7 @@ function AuthNavigator() {
   );
 }
 
-// Authenticated Navigator (Main App)
+// Authenticated Navigator
 function AuthenticatedNavigator() {
   return (
     <Stack.Navigator>
@@ -68,22 +62,12 @@ function AuthenticatedNavigator() {
       <Stack.Screen 
         name="TicketDetail" 
         component={TicketDetailScreen}
-        options={{ 
-          title: 'Ticket Details',
-          headerStyle: { backgroundColor: '#1976d2' },
-          headerTintColor: '#fff',
-          headerTitleStyle: { fontWeight: 'bold' }
-        }}
+        options={{ title: 'Ticket Details' }}
       />
       <Stack.Screen 
         name="CreateTicket" 
         component={CreateTicketScreen}
-        options={{ 
-          title: 'Create New Ticket',
-          headerStyle: { backgroundColor: '#1976d2' },
-          headerTintColor: '#fff',
-          headerTitleStyle: { fontWeight: 'bold' }
-        }}
+        options={{ title: 'Create New Ticket' }}
       />
     </Stack.Navigator>
   );
@@ -102,7 +86,7 @@ function MainTabNavigator() {
               iconName = focused ? 'home' : 'home-outline';
               break;
             case 'Tickets':
-              iconName = focused ? 'ticket' : 'ticket-outline';
+              iconName = focused ? 'document-text' : 'document-text-outline';
               break;
             case 'Chat':
               iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
@@ -119,24 +103,9 @@ function MainTabNavigator() {
         },
         tabBarActiveTintColor: '#1976d2',
         tabBarInactiveTintColor: 'gray',
-        tabBarStyle: {
-          backgroundColor: '#ffffff',
-          borderTopWidth: 1,
-          borderTopColor: '#e0e0e0',
-          paddingBottom: 5,
-          paddingTop: 5,
-          height: 60
-        },
-        headerStyle: {
-          backgroundColor: '#1976d2',
-          elevation: 0,
-          shadowOpacity: 0
-        },
+        headerStyle: { backgroundColor: '#1976d2' },
         headerTintColor: '#fff',
-        headerTitleStyle: {
-          fontWeight: 'bold',
-          fontSize: 18
-        }
+        headerTitleStyle: { fontWeight: 'bold' }
       })}
     >
       <Tab.Screen 
@@ -169,49 +138,13 @@ function MainTabNavigator() {
 }
 
 export default function App() {
-  const [isLoadingComplete, setLoadingComplete] = useState(false);
-  const [dropdownAlert, setDropdownAlert] = useState(null);
-
-  useEffect(() => {
-    async function loadResourcesAndDataAsync() {
-      try {
-        SplashScreen.preventAutoHideAsync();
-
-        // Load fonts
-        await Font.loadAsync({
-          ...Ionicons.font,
-          // Add custom fonts if needed
-          'NotoSansDevanagari-Regular': require('./assets/fonts/NotoSansDevanagari-Regular.ttf'),
-          'NotoSansDevanagari-Bold': require('./assets/fonts/NotoSansDevanagari-Bold.ttf'),
-        });
-      } catch (e) {
-        console.warn(e);
-      } finally {
-        setLoadingComplete(true);
-        SplashScreen.hideAsync();
-      }
-    }
-
-    loadResourcesAndDataAsync();
-  }, []);
-
-  if (!isLoadingComplete) {
-    return null;
-  } else {
-    return (
-      <LanguageProvider>
-        <AuthProvider>
-          <StatusBar style="light" backgroundColor="#1976d2" />
-          <AppNavigator />
-          <Toast />
-          <DropdownAlert 
-            ref={(ref) => setDropdownAlert(ref)}
-            closeInterval={3000}
-            zIndex={5000}
-            elevation={10}
-          />
-        </AuthProvider>
-      </LanguageProvider>
-    );
-  }
+  return (
+    <LanguageProvider>
+      <AuthProvider>
+        <StatusBar style="light" backgroundColor="#1976d2" />
+        <AppNavigator />
+        <Toast />
+      </AuthProvider>
+    </LanguageProvider>
+  );
 }

@@ -15,9 +15,11 @@ import {
   AccountCircle,
   Logout,
   Language,
-  Notifications
+  Notifications,
+  ArrowBack,
+  Home
 } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 
@@ -25,7 +27,10 @@ const EmployeeLayout = ({ children }) => {
   const { user, logout } = useAuth();
   const { language, toggleLanguage, getLanguageLabel } = useLanguage();
   const navigate = useNavigate();
+  const location = useLocation();
   const [anchorEl, setAnchorEl] = React.useState(null);
+  
+  const isHomePage = location.pathname === '/';
 
   const handleMenu = (event) => {
     setAnchorEl(event.currentTarget);
@@ -48,10 +53,22 @@ const EmployeeLayout = ({ children }) => {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       {/* App Bar */}
-      <AppBar position="static" elevation={1}>
+      <AppBar position="static" elevation={1} sx={{ borderRadius: 0 }}>
         <Toolbar>
+          {/* Back/Home Button */}
+          {!isHomePage && (
+            <IconButton
+              edge="start"
+              color="inherit"
+              onClick={() => navigate('/')}
+              sx={{ mr: 2 }}
+            >
+              <Home />
+            </IconButton>
+          )}
+          
           <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
-            POWERGRID हेल्पडेस्क
+            {language === 'hi' ? 'POWERGRID' : 'POWERGRID'}
           </Typography>
           
           {/* Language Toggle */}
@@ -65,6 +82,12 @@ const EmployeeLayout = ({ children }) => {
               color: 'white', 
               borderColor: 'white',
               cursor: 'pointer',
+              '& .MuiChip-label': {
+                color: 'white'
+              },
+              '& .MuiChip-icon': {
+                color: 'white'
+              },
               '&:hover': { backgroundColor: 'rgba(255,255,255,0.1)' }
             }}
           />
@@ -86,7 +109,13 @@ const EmployeeLayout = ({ children }) => {
             >
               <Avatar
                 src={user?.profileImage}
-                sx={{ width: 32, height: 32, bgcolor: 'secondary.main' }}
+                sx={{ 
+                  width: 32, 
+                  height: 32, 
+                  bgcolor: 'primary.main',
+                  border: '2px solid white',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+                }}
               >
                 {user?.firstName?.charAt(0)}
               </Avatar>

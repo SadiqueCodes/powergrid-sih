@@ -80,8 +80,94 @@ const TicketsComplete = () => {
   const [newComment, setNewComment] = useState('');
   const [assigneeId, setAssigneeId] = useState('');
 
-  // Comprehensive mock ticket data
+  // UNIFIED INGESTION DEMO - Tickets from ALL existing POWERGRID systems
   const mockTickets = [
+    // GLPI IMPORTED TICKET
+    {
+      id: 'glpi_001',
+      ticketId: 'GLPI-2024-1156',
+      title: language === 'hi' ? 'GLPI से आयातित: लैपटॉप हार्डवेयर समस्या' : 'GLPI Import: Laptop Hardware Issue',
+      description: 'Laptop screen flickering issue reported via GLPI system',
+      category: 'hardware',
+      priority: 'high',
+      status: 'open',
+      createdBy: {
+        name: 'अजय वर्मा',
+        email: 'ajay.verma@powergrid.in',
+        department: 'Engineering'
+      },
+      assignedTo: null,
+      createdAt: '2024-12-01T09:00:00Z',
+      source: 'glpi', // FROM EXISTING GLPI SYSTEM
+      sourceReference: 'GLPI-Ticket-1156',
+      ageInHours: 7,
+      slaStatus: 'within_sla',
+      aiClassification: {
+        confidence: 0.92,
+        suggestedCategory: 'hardware',
+        keywords: ['laptop', 'screen', 'flickering']
+      }
+    },
+    // SAP SOLMAN IMPORTED TICKET  
+    {
+      id: 'solman_001',
+      ticketId: 'SAP-SM-24-0089',
+      title: language === 'hi' ? 'Solman से आयातित: SAP एक्सेस समस्या' : 'Solman Import: SAP Access Issue',
+      description: 'Unable to access SAP modules, getting authorization error',
+      category: 'access_control',
+      priority: 'high',
+      status: 'in_progress',
+      createdBy: {
+        name: 'सुनीता राय',
+        email: 'sunita.ray@powergrid.in',
+        department: 'Finance'
+      },
+      assignedTo: {
+        name: 'प्रीति पटेल'
+      },
+      createdAt: '2024-11-30T14:20:00Z',
+      source: 'solman', // FROM EXISTING SAP SOLMAN
+      sourceReference: 'SOLMAN-INC-0089',
+      ageInHours: 26,
+      slaStatus: 'within_sla',
+      aiClassification: {
+        confidence: 0.88,
+        suggestedCategory: 'access_control',
+        keywords: ['sap', 'access', 'authorization']
+      }
+    },
+    // EMAIL INGESTION TICKET
+    {
+      id: 'email_001',
+      ticketId: 'EMAIL-24-1203',
+      title: language === 'hi' ? 'ईमेल से आयातित: प्रिंटर कनेक्शन समस्या' : 'Email Import: Printer Connection Problem',
+      description: 'Sent email to helpdesk@powergrid.in about printer not connecting to network',
+      category: 'printer',
+      priority: 'medium',
+      status: 'resolved',
+      createdBy: {
+        name: 'मोहन लाल',
+        email: 'mohan.lal@powergrid.in',
+        department: 'Operations'
+      },
+      assignedTo: {
+        name: 'राहुल वर्मा'
+      },
+      createdAt: '2024-11-29T16:45:00Z',
+      source: 'email', // FROM EMAIL MONITORING
+      sourceReference: 'helpdesk@powergrid.in',
+      ageInHours: 48,
+      slaStatus: 'resolved_within_sla',
+      resolution: {
+        content: 'Printer network settings configured. Connection restored.',
+        resolvedBy: 'राहुल वर्मा'
+      },
+      aiClassification: {
+        confidence: 0.89,
+        suggestedCategory: 'printer',
+        keywords: ['printer', 'connection', 'network']
+      }
+    },
     {
       id: '1',
       ticketId: 'PG20241201001',
@@ -101,11 +187,16 @@ const TicketsComplete = () => {
       assignedTeam: null,
       createdAt: '2024-12-01T10:30:00Z',
       updatedAt: '2024-12-01T10:30:00Z',
-      source: 'web',
+      source: 'web', // WEB PORTAL
       estimatedResolution: '4 hours',
       ageInHours: 6,
       slaStatus: 'within_sla',
-      comments: []
+      comments: [],
+      aiClassification: {
+        confidence: 0.95,
+        suggestedCategory: 'password_reset',
+        keywords: ['password', 'reset', 'forgot']
+      }
     },
     {
       id: '2',
@@ -131,7 +222,7 @@ const TicketsComplete = () => {
       assignedTeam: 'Network Support Team',
       createdAt: '2024-12-01T08:15:00Z',
       updatedAt: '2024-12-01T14:30:00Z',
-      source: 'email',
+      source: 'email', // EMAIL INGESTION
       estimatedResolution: '2 hours',
       ageInHours: 8,
       slaStatus: 'approaching_breach',
@@ -169,7 +260,7 @@ const TicketsComplete = () => {
       createdAt: '2024-11-30T09:15:00Z',
       updatedAt: '2024-11-30T16:45:00Z',
       resolvedAt: '2024-11-30T16:45:00Z',
-      source: 'mobile',
+      source: 'mobile', // MOBILE APP
       estimatedResolution: 'Completed',
       ageInHours: 24,
       slaStatus: 'resolved_within_sla',
@@ -267,10 +358,14 @@ const TicketsComplete = () => {
           ? { ...ticket, assignedTo: assignee, status: 'in_progress' }
           : ticket
       ));
+      
+      // Show success notification
+      alert(`✅ Ticket ${selectedTicket.ticketId} successfully assigned to ${assignee.name}`);
     }
     
     setAssignDialogOpen(false);
     setAssigneeId('');
+    setSelectedTicket(null);
   };
 
   const columns = [
@@ -357,9 +452,40 @@ const TicketsComplete = () => {
       )
     },
     {
+      field: 'source',
+      headerName: language === 'hi' ? 'स्रोत' : 'Source',
+      width: 100,
+      renderCell: (params) => {
+        const sourceConfig = {
+          glpi: { label: 'GLPI', color: '#3b82f6', bg: '#eff6ff' },
+          solman: { label: 'Solman', color: '#f59e0b', bg: '#fffbeb' },
+          email: { label: 'Email', color: '#10b981', bg: '#f0fdf4' },
+          web: { label: 'Web', color: '#1a2332', bg: '#f8fafc' },
+          mobile: { label: 'Mobile', color: '#7c3aed', bg: '#f5f3ff' },
+          chat: { label: 'Chat', color: '#06b6d4', bg: '#f0fdfa' }
+        };
+        const config = sourceConfig[params.value] || sourceConfig.web;
+        
+        return (
+          <Chip
+            label={config.label}
+            size="small"
+            sx={{
+              backgroundColor: config.bg,
+              color: config.color,
+              fontWeight: 600,
+              fontSize: '0.7rem',
+              height: 22,
+              border: `1px solid ${config.color}20`
+            }}
+          />
+        );
+      }
+    },
+    {
       field: 'slaStatus',
       headerName: 'SLA',
-      width: 100,
+      width: 80,
       renderCell: (params) => (
         <Chip
           label={params.value === 'within_sla' ? '✓' : params.value === 'approaching_breach' ? '⚠' : '✗'}
@@ -600,7 +726,7 @@ const TicketsComplete = () => {
         <CardContent sx={{ p: 0 }}>
           <Box sx={{ height: 600, width: '100%' }}>
             <DataGrid
-              rows={mockTickets}
+              rows={tickets}
               columns={columns}
               pageSize={rowsPerPage}
               rowsPerPageOptions={[5, 10, 25, 50]}

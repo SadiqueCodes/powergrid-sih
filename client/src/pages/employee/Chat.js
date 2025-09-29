@@ -140,12 +140,13 @@ const Chat = () => {
   };
 
   return (
-    <Container maxWidth="md" sx={{ py: 4, height: 'calc(100vh - 100px)' }}>
-      <Typography variant="h4" color="primary" fontWeight="bold" gutterBottom>
-        {language === 'hi' ? 'AI चैट सहायता' : 'AI Chat Support'}
-      </Typography>
+    <Box sx={{ height: 'calc(100vh - 64px)', display: 'flex', flexDirection: 'column' }}>
+      <Container maxWidth="md" sx={{ py: 2, flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <Typography variant="h4" color="primary" fontWeight="bold" gutterBottom>
+          {language === 'hi' ? 'AI चैट सहायता' : 'AI Chat Support'}
+        </Typography>
 
-      <Card sx={{ height: 'calc(100% - 80px)', display: 'flex', flexDirection: 'column' }}>
+        <Card sx={{ flex: 1, display: 'flex', flexDirection: 'column', borderRadius: 0 }}>
         {/* Quick Actions */}
         <Box sx={{ p: 2, backgroundColor: 'grey.50' }}>
           <Typography variant="subtitle2" gutterBottom color="text.secondary">
@@ -292,7 +293,8 @@ const Chat = () => {
           </Box>
         </Box>
       </Card>
-    </Container>
+      </Container>
+    </Box>
   );
 };
 

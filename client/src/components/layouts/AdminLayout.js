@@ -133,6 +133,7 @@ const AdminLayout = ({ children }) => {
         sx={{
           width: { md: `calc(100% - ${drawerWidth}px)` },
           ml: { md: `${drawerWidth}px` },
+          borderRadius: 0,
         }}
       >
         <Toolbar>
@@ -160,6 +161,12 @@ const AdminLayout = ({ children }) => {
               color: 'white', 
               borderColor: 'white',
               cursor: 'pointer',
+              '& .MuiChip-label': {
+                color: 'white'
+              },
+              '& .MuiChip-icon': {
+                color: 'white'
+              },
               '&:hover': { backgroundColor: 'rgba(255,255,255,0.1)' }
             }}
           />
@@ -181,7 +188,13 @@ const AdminLayout = ({ children }) => {
             >
               <Avatar
                 src={user?.profileImage}
-                sx={{ width: 32, height: 32, bgcolor: 'secondary.main' }}
+                sx={{ 
+                  width: 32, 
+                  height: 32, 
+                  bgcolor: 'primary.main',
+                  border: '2px solid white',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+                }}
               >
                 {user?.firstName?.charAt(0)}
               </Avatar>

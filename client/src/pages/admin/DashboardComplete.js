@@ -77,6 +77,7 @@ const DashboardComplete = () => {
   const { language } = useLanguage();
   const { user } = useAuth();
   const [selectedPeriod, setSelectedPeriod] = useState('7d');
+  const [selectedSource, setSelectedSource] = useState('all');
   const [loading, setLoading] = useState(false);
 
   // Comprehensive mock data
@@ -130,7 +131,7 @@ const DashboardComplete = () => {
     { name: language === 'hi' ? 'हार्डवेयर' : 'Hardware', value: 234, color: '#1976d2' },
     { name: language === 'hi' ? 'सॉफ्टवेयर' : 'Software', value: 198, color: '#f57c00' },
     { name: language === 'hi' ? 'नेटवर्क' : 'Network', value: 167, color: '#388e3c' },
-    { name: language === 'hi' ? 'ईमेल' : 'Email', value: 145, color: '#7b1fa2' },
+    { name: language === 'hi' ? 'सुरक्षा' : 'Security', value: 145, color: '#7b1fa2' },
     { name: language === 'hi' ? 'अन्य' : 'Other', value: 89, color: '#d32f2f' }
   ];
 
@@ -265,13 +266,14 @@ const DashboardComplete = () => {
           </Typography>
         </Box>
         
-        <Box sx={{ display: 'flex', gap: 2 }}>
+        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
           <FormControl size="small" sx={{ minWidth: 120 }}>
             <InputLabel>{language === 'hi' ? 'अवधि' : 'Period'}</InputLabel>
             <Select
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(e.target.value)}
               label={language === 'hi' ? 'अवधि' : 'Period'}
+              sx={{ height: 40 }}
             >
               <MenuItem value="24h">{language === 'hi' ? '24 घंटे' : '24 Hours'}</MenuItem>
               <MenuItem value="7d">{language === 'hi' ? '7 दिन' : '7 Days'}</MenuItem>
@@ -284,6 +286,7 @@ const DashboardComplete = () => {
             variant="outlined"
             startIcon={<Refresh />}
             onClick={() => setLoading(true)}
+            sx={{ height: 40, minWidth: 100 }}
           >
             {language === 'hi' ? 'रिफ्रेश' : 'Refresh'}
           </Button>
@@ -292,28 +295,13 @@ const DashboardComplete = () => {
             variant="contained"
             startIcon={<Download />}
             color="secondary"
+            sx={{ height: 40, minWidth: 100 }}
           >
             {language === 'hi' ? 'रिपोर्ट' : 'Export'}
           </Button>
         </Box>
       </Box>
 
-      {/* System Health Alert */}
-      <Alert 
-        severity="success" 
-        sx={{ mb: 3 }}
-        action={
-          <Button color="inherit" size="small">
-            {language === 'hi' ? 'विवरण' : 'Details'}
-          </Button>
-        }
-      >
-        <Typography variant="body2">
-          🟢 {language === 'hi' 
-            ? 'सिस्टम स्वस्थ है - सभी सेवाएं चालू • अंतिम अपडेट: 2 मिनट पहले'
-            : 'System Healthy - All services operational • Last updated: 2 minutes ago'}
-        </Typography>
-      </Alert>
 
       {/* Key Metrics Cards */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
@@ -324,7 +312,6 @@ const DashboardComplete = () => {
             icon={<Assignment />}
             color="primary"
             subtitle={language === 'hi' ? 'पिछले 30 दिन' : 'Last 30 days'}
-            trend={12}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
@@ -334,7 +321,6 @@ const DashboardComplete = () => {
             icon={<Warning />}
             color="error"
             subtitle={language === 'hi' ? 'तत्काल ध्यान चाहिए' : 'Need attention'}
-            trend={-15}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
@@ -344,7 +330,6 @@ const DashboardComplete = () => {
             icon={<AccessTime />}
             color="info"
             subtitle={language === 'hi' ? 'SLA: 6 घंटे' : 'SLA: 6 hours'}
-            trend={8}
           />
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
@@ -354,7 +339,6 @@ const DashboardComplete = () => {
             icon={<Speed />}
             color="success"
             subtitle={language === 'hi' ? 'लक्ष्य: 95%' : 'Target: 95%'}
-            trend={3}
           />
         </Grid>
       </Grid>
