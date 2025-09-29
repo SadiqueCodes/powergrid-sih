@@ -56,21 +56,78 @@ const LoginPage = () => {
     <Box
       sx={{
         minHeight: '100vh',
-        background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
+        background: `
+          linear-gradient(135deg, #1976d2 0%, #42a5f5 100%),
+          radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
+          radial-gradient(circle at 40% 80%, rgba(255,255,255,0.03) 0%, transparent 50%)
+        `,
+        position: 'relative',
         display: 'flex',
         alignItems: 'center',
-        py: 4
+        py: 4,
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundImage: `
+            url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+          `,
+          backgroundSize: '30px 30px',
+          opacity: 0.1,
+          pointerEvents: 'none'
+        },
+        '&::after': {
+          content: '""',
+          position: 'absolute',
+          top: '10%',
+          right: '10%',
+          width: '200px',
+          height: '200px',
+          background: 'radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%)',
+          borderRadius: '50%',
+          pointerEvents: 'none'
+        }
       }}
     >
       <Container maxWidth="lg">
         <Grid container spacing={4} alignItems="center">
           {/* Left side - Welcome content */}
           <Grid item xs={12} md={6}>
-            <Box sx={{ color: 'white', mb: 4 }}>
-              <Typography variant="h2" component="h1" gutterBottom fontWeight="bold">
-                POWERGRID
-              </Typography>
-              <Typography variant="h4" gutterBottom>
+            <Box sx={{ color: 'white', mb: 4, position: 'relative' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                <Box sx={{ 
+                  width: 60, 
+                  height: 60, 
+                  background: 'rgba(255,255,255,0.2)', 
+                  borderRadius: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  mr: 3,
+                  backdropFilter: 'blur(10px)'
+                }}>
+                  <ElectricalServices sx={{ fontSize: 36, color: 'white' }} />
+                </Box>
+                <Box>
+                  <Typography variant="h2" component="h1" fontWeight="bold" sx={{ lineHeight: 1 }}>
+                    POWERGRID
+                  </Typography>
+                  <Typography variant="h6" sx={{ opacity: 0.8, fontWeight: 300 }}>
+                    Power Grid Corporation of India Limited
+                  </Typography>
+                </Box>
+              </Box>
+              <Typography variant="h4" gutterBottom sx={{ 
+                background: 'linear-gradient(45deg, #ffffff 30%, #e3f2fd 90%)',
+                backgroundClip: 'text',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontWeight: 600
+              }}>
                 Smart Helpdesk System
               </Typography>
               <Typography variant="h6" sx={{ opacity: 0.9, mb: 4 }}>
@@ -125,17 +182,17 @@ const LoginPage = () => {
               }}
             >
               <Box sx={{ textAlign: 'center', mb: 3 }}>
-                <Typography variant="h4" component="h2" gutterBottom color="primary" fontWeight="bold">
-                  {t('auth.loginTitle')}
-                </Typography>
-                
-                {/* Language toggle */}
-                <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 2, mb: 3 }}>
+                  <Typography variant="h4" component="h2" color="primary" fontWeight="bold">
+                    {t('auth.loginTitle')}
+                  </Typography>
+                  {/* Language toggle right after title */}
                   <Chip
                     icon={<Language />}
                     label={getLanguageLabel(language)}
                     onClick={toggleLanguage}
                     variant="outlined"
+                    size="small"
                     sx={{ cursor: 'pointer' }}
                   />
                 </Box>

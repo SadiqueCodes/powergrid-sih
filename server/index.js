@@ -1,6 +1,5 @@
 require('dotenv').config();
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
@@ -10,8 +9,7 @@ const { Server } = require('socket.io');
 const path = require('path');
 
 const logger = require('./utils/logger');
-const { connectRedis } = require('./config/redis');
-const { startEmailMonitoring } = require('./services/emailMonitoring');
+const { initializeTables } = require('./config/supabase');
 const { initializeAI } = require('./services/aiService');
 
 const app = express();
@@ -58,15 +56,15 @@ app.get('/health', (req, res) => {
   });
 });
 
-// API Routes
-app.use('/api/auth', require('./routes/auth'));
+// API Routes (Demo version for immediate testing)
+app.use('/api/auth', require('./routes/auth-demo'));
 app.use('/api/tickets', require('./routes/tickets'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/chat', require('./routes/chat'));
 app.use('/api/knowledge', require('./routes/knowledge'));
 app.use('/api/analytics', require('./routes/analytics'));
 app.use('/api/integrations', require('./routes/integrations'));
-app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/notifications', require('./routes/notifications').router);
 app.use('/api/admin', require('./routes/admin'));
 
 // Socket.IO for real-time communication
@@ -109,35 +107,24 @@ app.use('*', (req, res) => {
   });
 });
 
-// Database connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/powergrid_helpdesk')
-  .then(() => {
-    logger.info('Connected to MongoDB');
-    // Initialize services after DB connection
-    initializeServices();
-  })
-  .catch(err => {
-    logger.error('MongoDB connection error:', err);
-    process.exit(1);
-  });
-
-// Initialize additional services
+// Initialize services
 async function initializeServices() {
   try {
-    await connectRedis();
+    await initializeTables();
     await initializeAI();
-    startEmailMonitoring();
     logger.info('All services initialized successfully');
   } catch (error) {
     logger.error('Service initialization error:', error);
   }
 }
 
+// Start services
+initializeServices();
+
 // Graceful shutdown
 process.on('SIGTERM', () => {
   logger.info('SIGTERM received, shutting down gracefully');
   server.close(() => {
-    mongoose.connection.close();
     process.exit(0);
   });
 });
