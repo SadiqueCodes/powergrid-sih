@@ -60,7 +60,14 @@ const LoginPage = () => {
           linear-gradient(135deg, #1976d2 0%, #42a5f5 100%),
           radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
           radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
-          radial-gradient(circle at 40% 80%, rgba(255,255,255,0.03) 0%, transparent 50%)
+          radial-gradient(circle at 40% 80%, rgba(255,255,255,0.03) 0%, transparent 50%),
+          repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 80px,
+            rgba(255,255,255,0.05) 80px,
+            rgba(255,255,255,0.05) 85px
+          )
         `,
         position: 'relative',
         display: 'flex',
@@ -98,26 +105,64 @@ const LoginPage = () => {
           {/* Left side - Welcome content */}
           <Grid item xs={12} md={6}>
             <Box sx={{ color: 'white', mb: 4, position: 'relative' }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
                 <Box sx={{ 
-                  width: 60, 
-                  height: 60, 
-                  background: 'rgba(255,255,255,0.2)', 
-                  borderRadius: '12px',
+                  width: 80, 
+                  height: 80, 
+                  background: 'rgba(255,255,255,0.95)', 
+                  borderRadius: '16px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   mr: 3,
-                  backdropFilter: 'blur(10px)'
+                  backdropFilter: 'blur(10px)',
+                  boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+                  border: '1px solid rgba(255,255,255,0.2)'
                 }}>
-                  <ElectricalServices sx={{ fontSize: 36, color: 'white' }} />
+                  <img 
+                    src="/powergrid-logo.png" 
+                    alt="POWERGRID Official Logo"
+                    style={{ 
+                      width: '70px', 
+                      height: '70px',
+                      objectFit: 'contain'
+                    }}
+                    onError={(e) => {
+                      // Fallback to icon if logo doesn't load
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'block';
+                    }}
+                  />
+                  <ElectricalServices 
+                    sx={{ 
+                      fontSize: 40, 
+                      color: '#1976d2',
+                      display: 'none' // Hidden by default, shown on image error
+                    }} 
+                  />
                 </Box>
                 <Box>
-                  <Typography variant="h2" component="h1" fontWeight="bold" sx={{ lineHeight: 1 }}>
+                  <Typography variant="h2" component="h1" fontWeight="bold" sx={{ 
+                    lineHeight: 1,
+                    textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
+                  }}>
                     POWERGRID
                   </Typography>
-                  <Typography variant="h6" sx={{ opacity: 0.8, fontWeight: 300 }}>
+                  <Typography variant="body1" sx={{ 
+                    opacity: 0.9, 
+                    fontWeight: 400,
+                    fontSize: '0.9rem',
+                    textShadow: '1px 1px 2px rgba(0,0,0,0.3)'
+                  }}>
                     Power Grid Corporation of India Limited
+                  </Typography>
+                  <Typography variant="body2" sx={{ 
+                    opacity: 0.7, 
+                    fontWeight: 300,
+                    fontSize: '0.8rem',
+                    fontStyle: 'italic'
+                  }}>
+                    Powering India's Growth
                   </Typography>
                 </Box>
               </Box>

@@ -8,16 +8,17 @@ import { useLanguage } from './contexts/LanguageContext';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import EmployeeDashboard from './pages/employee/Dashboard';
-import EmployeeTickets from './pages/employee/Tickets';
+import EmployeeTickets from './pages/employee/TicketsComplete';
+import CreateTicket from './pages/employee/CreateTicket';
 import EmployeeChat from './pages/employee/Chat';
 import EmployeeKnowledge from './pages/employee/Knowledge';
 import EmployeeProfile from './pages/employee/Profile';
-import AdminDashboard from './pages/admin/Dashboard';
-import AdminTickets from './pages/admin/Tickets';
-import AdminUsers from './pages/admin/Users';
-import AdminTeams from './pages/admin/Teams';
-import AdminAnalytics from './pages/admin/Analytics';
-import AdminSettings from './pages/admin/Settings';
+import AdminDashboard from './pages/admin/DashboardComplete';
+import AdminTickets from './pages/admin/TicketsComplete';
+import AdminUsers from './pages/admin/UsersComplete';
+import AdminTeams from './pages/admin/TeamsComplete';
+import AdminAnalytics from './pages/admin/AnalyticsComplete';
+import AdminSettings from './pages/admin/SettingsComplete';
 
 // Layout components
 import EmployeeLayout from './components/layouts/EmployeeLayout';
@@ -94,6 +95,7 @@ function App() {
       <Routes>
         <Route path="/" element={<EmployeeDashboard />} />
         <Route path="/tickets" element={<EmployeeTickets />} />
+        <Route path="/tickets/new" element={<CreateTicket />} />
         <Route path="/chat" element={<EmployeeChat />} />
         <Route path="/knowledge" element={<EmployeeKnowledge />} />
         <Route path="/profile" element={<EmployeeProfile />} />

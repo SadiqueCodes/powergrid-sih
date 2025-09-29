@@ -42,3 +42,12 @@
 {"level":"info","message":"::1 - - [29/Sep/2025:10:30:25 +0000] \"OPTIONS /api/auth/login HTTP/1.1\" 204 0 \"http://localhost:3000/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\"","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:30:25.756Z"}
 {"level":"info","message":"Demo user logged in: employee@powergrid.in","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:30:25.769Z"}
 {"level":"info","message":"::1 - - [29/Sep/2025:10:30:25 +0000] \"POST /api/auth/login HTTP/1.1\" 200 1085 \"http://localhost:3000/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\"","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:30:25.770Z"}
+{"level":"info","message":"Initializing Supabase tables...","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:46:47.020Z"}
+{"level":"info","message":"🚀 POWERGRID Smart Helpdesk Server running on port 5000","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:46:47.030Z"}
+{"level":"info","message":"📝 API Documentation: http://localhost:5000/health","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:46:47.031Z"}
+{"code":"PGRST205","details":null,"hint":null,"level":"error","message":"Error checking tables: Could not find the table 'public.information_schema.tables' in the schema cache","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:46:47.785Z"}
+{"level":"info","message":"Initializing AI Service...","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:46:47.785Z"}
+{"level":"info","message":"Loading classification model...","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:46:47.786Z"}
+{"level":"info","message":"AI Service initialized successfully","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:46:47.786Z"}
+{"level":"info","message":"All services initialized successfully","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:46:47.786Z"}
+{"level":"info","message":"::1 - - [29/Sep/2025:10:48:04 +0000] \"GET /manifest.json HTTP/1.1\" 404 78 \"http://localhost:3000/login\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\"","service":"powergrid-helpdesk","timestamp":"2025-09-29T10:48:04.728Z"}

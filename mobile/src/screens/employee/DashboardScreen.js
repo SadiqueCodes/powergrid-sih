@@ -7,7 +7,8 @@ import {
   StyleSheet,
   Dimensions,
   RefreshControl,
-  Alert
+  Alert,
+  Image
 } from 'react-native';
 import { Card, Button, Badge, Avatar } from 'react-native-elements';
 import { Ionicons } from '@expo/vector-icons';
@@ -126,8 +127,24 @@ const DashboardScreen = ({ navigation }) => {
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }
     >
-      {/* Welcome Section */}
+      {/* Welcome Section with POWERGRID Logo */}
       <Card containerStyle={styles.welcomeCard}>
+        <View style={styles.headerSection}>
+          <View style={styles.logoContainer}>
+            <Image
+              source={require('../../../assets/powergrid-logo.png')}
+              style={styles.headerLogo}
+              resizeMode="contain"
+            />
+          </View>
+          <View style={styles.titleSection}>
+            <Text style={styles.powergridTitle}>POWERGRID</Text>
+            <Text style={styles.systemTitle}>
+              {language === 'hi' ? 'स्मार्ट हेल्पडेस्क' : 'Smart Helpdesk'}
+            </Text>
+          </View>
+        </View>
+        
         <View style={styles.welcomeContent}>
           <View style={styles.welcomeText}>
             <Text style={styles.welcomeTitle}>
@@ -306,6 +323,41 @@ const styles = StyleSheet.create({
     margin: 16,
     borderRadius: 12,
     elevation: 3,
+  },
+  headerSection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+  logoContainer: {
+    width: 50,
+    height: 50,
+    backgroundColor: '#f8f9fa',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+    elevation: 2,
+  },
+  headerLogo: {
+    width: 40,
+    height: 40,
+  },
+  titleSection: {
+    flex: 1,
+  },
+  powergridTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#1976d2',
+  },
+  systemTitle: {
+    fontSize: 14,
+    color: '#666',
+    marginTop: 2,
   },
   welcomeContent: {
     flexDirection: 'row',
