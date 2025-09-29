@@ -1,0 +1,53 @@
+{
+  "name": "powergrid-helpdesk-web",
+  "version": "1.0.0",
+  "description": "Web portal for POWERGRID Smart Helpdesk - Employee Portal & Admin Dashboard",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.8.1",
+    "react-scripts": "5.0.1",
+    "@mui/material": "^5.14.20",
+    "@mui/icons-material": "^5.14.19",
+    "@mui/x-data-grid": "^6.18.2",
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "axios": "^1.6.2",
+    "socket.io-client": "^4.7.2",
+    "recharts": "^2.8.0",
+    "react-query": "^3.39.3",
+    "formik": "^2.4.5",
+    "yup": "^1.3.3",
+    "react-i18next": "^13.5.0",
+    "i18next": "^23.7.6",
+    "react-notifications-component": "^4.0.1",
+    "moment": "^2.29.4",
+    "react-pdf": "^7.5.1",
+    "react-dropzone": "^14.2.3"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "proxy": "http://localhost:5000"
+}

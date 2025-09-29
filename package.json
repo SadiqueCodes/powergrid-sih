@@ -1,0 +1,20 @@
+{
+  "name": "powergrid-smart-helpdesk",
+  "version": "1.0.0",
+  "description": "Smart Helpdesk Ticketing Solution for POWERGRID IT Services - SIH25195",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\" \"npm run mobile\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm start",
+    "mobile": "cd mobile && npm start",
+    "build": "cd client && npm run build",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install && cd ../mobile && npm install"
+  },
+  "keywords": ["helpdesk", "ticketing", "ai", "chatbot", "powergrid", "sih2025"],
+  "author": "SIH Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
